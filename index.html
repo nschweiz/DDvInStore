@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skip the App. Keep the Savings.</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --smoke:   #1a1210;
+      --ember:   #c0392b;
+      --amber:   #e67e22;
+      --cream:   #fdf6ec;
+      --tan:     #f0e0c8;
+      --muted:   #7a6a5a;
+      --white:   #ffffff;
+    }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background-color: var(--cream);
+      color: var(--smoke);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background-color: var(--smoke);
+      background-image:
+        radial-gradient(ellipse at 20% 60%, rgba(192,57,43,.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 30%, rgba(230,126,34,.20) 0%, transparent 50%);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 24px 72px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.15;
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amber);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: #d4c4b0;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    .lede {
+      font-size: clamp(1.1rem, 2.8vw, 1.3rem);
+      line-height: 1.8;
+      color: var(--smoke);
+      margin-bottom: 40px;
+    }
+
+    .lede strong {
+      color: var(--ember);
+    }
+
+    /* ── SAVINGS CALLOUT ── */
+    .savings-box {
+      background-color: var(--smoke);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 48px 40px;
+      text-align: center;
+      margin: 48px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .savings-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(230,126,34,.25) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .savings-box .label {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    .savings-box .big-number {
+      font-size: clamp(3.5rem, 12vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--amber);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .savings-box .big-number sup {
+      font-size: 40%;
+      vertical-align: super;
+    }
+
+    .savings-box .big-label {
+      font-size: 1.1rem;
+      color: #d4c4b0;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* ── BREAKDOWN TABLE ── */
+    .breakdown {
+      margin: 48px 0;
+    }
+
+    .breakdown h2 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--smoke);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .95rem;
+    }
+
+    .comparison-table thead th {
+      background-color: var(--smoke);
+      color: var(--white);
+      padding: 14px 20px;
+      text-align: left;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .comparison-table thead th:last-child { text-align: right; }
+
+    .comparison-table tbody tr:nth-child(even) { background-color: var(--white); }
+    .comparison-table tbody tr:nth-child(odd)  { background-color: var(--tan); }
+
+    .comparison-table tbody td {
+      padding: 14px 20px;
+      vertical-align: middle;
+      border-bottom: 1px solid #e0d0bc;
+    }
+
+    .comparison-table tbody td:last-child { text-align: right; }
+
+    .fee-tag {
+      display: inline-block;
+      background-color: var(--ember);
+      color: var(--white);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .total-row td {
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-top: 2px solid var(--smoke);
+    }
+
+    .instore-col { color: #27ae60; font-weight: 700; }
+    .app-col     { color: var(--ember); }
+
+    .pct-diff {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 700;
+      color: var(--ember);
+      text-align: center !important;
+      white-space: nowrap;
+    }
+
+    .comparison-table thead th.pct-col,
+    .comparison-table tbody td.pct-col {
+      text-align: center;
+      width: 110px;
+    }
+
+    /* ── CLOSING ── */
+    .closing {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--smoke);
+      margin-top: 48px;
+    }
+
+    .closing p + p { margin-top: 20px; }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 2px solid var(--tan);
+    }
+
+    .cta-wrap p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: var(--ember);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      border-radius: 6px;
+      transition: background-color .2s ease;
+    }
+
+    .cta-btn:hover { background-color: #a93226; }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: var(--smoke);
+      color: var(--muted);
+      text-align: center;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem;
+      letter-spacing: .05em;
+      padding: 24px;
+    }
+
+    @media (max-width: 560px) {
+      .savings-box { padding: 36px 24px; }
+      .comparison-table thead th,
+      .comparison-table tbody td { padding: 12px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="hero-eyebrow">A note on our pricing</span>
+    <h1>Real Barbecue.<br>Real Ingredients.<br><em>Real Savings — In Store.</em></h1>
+    <p class="hero-sub">
+      We know high-quality smoked meat isn't cheap, and you deserve to understand
+      exactly where your money goes.
+    </p>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <p class="lede">
+      One of the questions we hear most is <em>"why does it cost more on the app?"</em>
+      When you order through a third-party platform like DoorDash or Uber Eats, you'll
+      notice our prices are slightly higher — and yes, that's intentional. 
+      Here's why: these platforms charge us around 25% per order, which means we need
+      to raise prices by roughly 33% just to break even on what you'd pay in store.
+      Rather than quietly absorb that and cut corners elsewhere, we'd rather be upfront about it.
+
+    </p>
+
+    <!-- BIG NUMBER -->
+    <div class="savings-box">
+      <p class="label">Average customer savings — in-store vs. delivery app</p>
+      <div class="big-number"><sup>up to</sup>40<sup>%+</sup></div>
+      <p class="big-label">more money in your pocket when you order in-store!</p>
+    </div>
+
+    <!-- BREAKDOWN -->
+    <div class="breakdown">
+      <h2>Where the extra charges come from</h2>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>What you're paying for</th>
+            <th>In-Store / Direct</th>
+            <th>Delivery App</th>
+            <th class="pct-col">App vs. In-Store</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>In-store price (your food)</td>
+            <td class="instore-col">$41.95</td>
+            <td>$41.95</td>
+            <td class="pct-col">—</td>
+          </tr>
+          <tr>
+            <td>DoorDash Fee paid by Restaurant</td>
+            <td class="instore-col">—</td>
+            <td class="app-col">+ $16.46</td>
+            <td class="pct-col">—</td>
+          </tr>
+          <tr class="total-row">
+            <td>Order Subtotal</td>
+            <td class="instore-col">$41.95</td>
+            <td class="instore-col">$58.41</td>
+            <td class="pct-col pct-diff">+39%</td>
+          </tr>
+          <tr>
+            <td>Delivery fee <span class="fee-tag">app</span></td>
+            <td class="instore-col">—</td>
+            <td class="app-col">+ $2.00</td>
+            <td class="pct-col">—</td>
+          </tr>
+          <tr>
+            <td>Service fee <span class="fee-tag">app</span></td>
+            <td class="instore-col">—</td>
+            <td class="app-col">+ $6.00</td>
+            <td class="pct-col">—</td>
+          </tr>
+          <tr>
+            <td>Suggested tip</td>
+            <td class="instore-col">Your choice</td>
+            <td class="app-col">+ $8.75+</td>
+            <td class="pct-col">—</td>
+          </tr>
+          <tr class="total-row">
+            <td>Typical total</td>
+            <td class="instore-col">$41.95</td>
+            <td class="app-col">$75.16+</td>
+            <td class="pct-col pct-diff">+79%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px; font-size:.8rem; color:var(--muted); font-family:'Helvetica Neue',Arial,sans-serif;">
+        * Example based on a Three Meat Plate, Texas Brisket Sandwich Combo and a Blondie Brownie. 
+        Actual app fees vary by platform, distance, demand and monthly membership options.
+      </p>
+    </div>
+
+    <!-- CLOSING COPY -->
+    <div class="closing">
+      <p>
+        We are passionate about what we do, and every dollar you spend with us
+        goes toward sourcing quality meat, keeping our pits burning the right way,
+        and taking care of the people who work here. None of that changes based on
+        how you order.
+      </p>
+      <p>
+        What <em>does</em> change is how much of your money reaches us — and how
+        much goes to a delivery platform. When you come in, call ahead, or order on our
+        website and pickup every cent of your food dollar goes towards Legit. Texas. Barbecue.
+      </p>
+      <p>
+        We love being convenient for our regulars who rely on delivery, and we'll
+        always be on those platforms for that reason. <b>But if you have the choice,
+        come see us. The food is hotter, the savings are real, and we'd genuinely
+        love to see you.</b>
+      </p>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <p>Ready to save more money and enjoy better food?</p>
+      <a href="https://www.dickeys.com/quote/everyday/puyallup?subcategory=new-arrivals" class="cta-btn">Order Direct &amp; Save</a>
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; 2026 &nbsp;&middot;&nbsp; All prices and fee estimates are for illustrative purposes.
+  </footer>
+
+</body>
+</html>
